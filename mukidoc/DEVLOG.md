@@ -80,3 +80,5 @@
 ### 2026-11-01
 
 1. Changed the positioning to "a structured documentation protocol designed for Agent-Native large projects", making clear that MukiDoc targets projects built jointly by humans and agents, not just projects of large scale. README and OVERVIEW were updated accordingly.
+
+2. Bumped the protocol and Skill to 0.3.0: the protocol moved from AGENTS.md to the root `MUKIDOC_PROTOCOL.md`, and AGENTS.md became an entry point owned by the project, holding only the instruction to read the protocol first and the project's own rules. The trigger was adopting MukiDoc in MukiIntelligence, an upper directory containing several MukiDoc projects, whose cross-project conventions in AGENTS.md would have been overwritten as soon as the protocol was installed. The bootstrap script now manages only the protocol file and never rewrites an existing AGENTS.md; it recognizes 0.1.0 and 0.2.0, which kept the protocol in AGENTS.md, byte for byte and migrates them after confirmation; it refuses to write when `mukidoc/` is already a separate Git repository. Tests grew from 18 to 25.

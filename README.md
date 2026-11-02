@@ -8,7 +8,7 @@ MukiDoc uses structured documents to keep a project's high-level context, such a
 
 ### Initializing a Project
 
-The repository provides `skills/mukidoc-init/`, containing the initialization Skill, scripts and the complete protocol template. The current version of both the Skill and the protocol is **0.2.0**.
+The repository provides `skills/mukidoc-init/`, containing the initialization Skill, scripts and the complete protocol template. The current version of both the Skill and the protocol is **0.3.0**.
 
 To run directly from this repository (requires Python 3.9+, no third-party dependencies):
 
@@ -16,7 +16,7 @@ To run directly from this repository (requires Python 3.9+, no third-party depen
 python3 skills/mukidoc-init/scripts/init_mukidoc.py /path/to/project
 ```
 
-Add `--dry-run` to preview. The script creates the fixed directories and skeleton documents and keeps existing content; if it finds an older AGENTS.md, it reports that an update is available and leaves the decision to the user. A confirmed update fully backs up the original protocol. Initialization only builds the structure; it does not fill in project knowledge or migrate old documents automatically.
+Add `--dry-run` to preview. The script creates the fixed directories and skeleton documents, and places the protocol `MUKIDOC_PROTOCOL.md` and the entry point `AGENTS.md` in the root; existing content is kept, and an existing AGENTS.md belongs to the project and is never rewritten. If it finds an older protocol, it reports that an update is available and leaves the decision to the user; a confirmed update fully backs up the original file. Initialization only builds the structure; it does not fill in project knowledge or migrate old documents automatically.
 
 You can also hand the whole `skills/mukidoc-init/` directory to an Agent that supports Skills and have it follow the [Skill description](skills/mukidoc-init/SKILL.md). The directory can be copied and used independently; this repository has no step for automatically installing a personal Skill.
 
@@ -33,4 +33,4 @@ python3 scripts/sync_skill_assets.py --check
 python3 -B -m unittest discover -s tests -v
 ```
 
-When updating the protocol, first bump the version marker in the root AGENTS.md, then run `python3 scripts/sync_skill_assets.py` to export it to the Skill.
+When updating the protocol, first bump the version marker in the root MUKIDOC_PROTOCOL.md, then run `python3 scripts/sync_skill_assets.py` to export it to the Skill.

@@ -15,7 +15,7 @@ flowchart LR
         DesignChain["Design Chain"]
         Information["Information"]
         Evaluation["Evaluation"]
-        AgentMD["AGENTS.md"]
+        Protocol["MukiDoc protocol"]
     end
 
     Human <--> MukiDoc
@@ -25,7 +25,7 @@ flowchart LR
     Agent -->|Develop · Test · Evaluate| Project
     MukiDoc ==> Project
 
-    AgentMD --> Agent
+    Protocol --> Agent
 ```
 
 ## Project Context
@@ -80,12 +80,12 @@ flowchart LR
     Human[Developer] --> Runner[Bootstrap script]
     Skill --> Runner
     Bundle[Skeleton manifest and protocol template] --> Runner
-    Runner --> Target[Target project skeleton and AGENTS.md]
+    Runner --> Target[Target project skeleton, protocol and entry point]
     Runner --> Report[Report: created, preserved, version, backup]
     Report --> Agent
 ```
 
-Bootstrap preserves existing files by default; an older protocol is updated only after the user explicitly chooses to, by backing it up first and then replacing it. The root AGENTS.md enters the Skill's standalone resource bundle through an exporter; at runtime the Skill uses the version shipped in the bundle and does not look up the latest version online.
+Bootstrap preserves existing files by default, and the project's AGENTS.md is never rewritten; an older protocol is updated, or a legacy entry point migrated, only after the user explicitly chooses to, by backing it up first and then replacing it. The root MUKIDOC_PROTOCOL.md enters the Skill's standalone resource bundle through an exporter; at runtime the Skill uses the version shipped in the bundle and does not look up the latest version online.
 
 ## Runtime
 
@@ -142,7 +142,7 @@ Bootstrap only establishes structure and does not fill in project facts; keeping
     2. Understands and controls the project mainly through MukiDoc, without needing to remember code details over the long term.
 2. AI Agent
     1. Refines designs, completes development, testing and evaluation, and updates the related documents in sync.
-    2. AGENTS.md is maintained by MukiDoc and gives the Agent fixed working rules.
+    2. Enters through the project's AGENTS.md, then reads MUKIDOC_PROTOCOL.md: the protocol is maintained by MukiDoc and gives fixed working rules; AGENTS.md belongs to the project and holds the project's own rules.
 3. MukiDoc
     1. Project Context
         1. README: the project entry point.
@@ -171,18 +171,19 @@ Bootstrap only establishes structure and does not fill in project facts; keeping
     5. Bootstrap
         1. Skill: the bootstrap entry point and protocol-update choice.
         2. Bootstrap script: checks paths, builds the skeleton, preserves content, and backs up before replacing.
-        3. Resource bundle: version, fixed manifest, skeleton documents and the full protocol.
+        3. Resource bundle: version, fixed manifest, skeleton documents, the full protocol, the entry-point template and legacy protocol fingerprints.
         4. Exporter and tests: sync the authoritative protocol and verify delivery behavior.
 
 
 ## File Structure
 
-Base directories and skeleton documents are always created and kept, even when temporarily empty. The root README.md and AGENTS.md and the seven Project Context documents under mukidoc are fixed files; the three design-chain layers, Information's four category directories and Evaluation's four commitment-source directories are fixed entry points. Areas, concrete design documents and files marked optional are created on demand. MukiCheck is not yet built and is not part of the current bootstrap requirements.
+Base directories and skeleton documents are always created and kept, even when temporarily empty. The root README.md, AGENTS.md and MUKIDOC_PROTOCOL.md and the seven Project Context documents under mukidoc are fixed files; the three design-chain layers, Information's four category directories and Evaluation's four commitment-source directories are fixed entry points. Areas, concrete design documents and files marked optional are created on demand. MukiCheck is not yet built and is not part of the current bootstrap requirements.
 
 ```text
 /
 ├── README.md
 ├── AGENTS.md
+├── MUKIDOC_PROTOCOL.md
 │
 ├── mukidoc/
 │   ├── OVERVIEW.md
