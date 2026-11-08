@@ -23,4 +23,6 @@ The base skeleton must exist: the repository root README.md, AGENTS.md and MUKID
 
 Fixed directories include mukidoc/, the three design-chain layers, Information and its four category directories, and Evaluation and its four commitment-source directories, to be kept even when empty. Git projects keep empty directories with `.gitkeep`. The root uses the dedicated mukidoc/, leaving `docs/` to the project's own conventional use. Areas, concrete design documents, Evaluation Suites, and optional documents such as DATA_MODEL.md, RUNTIME.md, TECH_STACK.md and API.md are still created on demand.
 
+Documents the Human has confirmed must be recognizable to both people and Agents. The confirmation is recorded at the top of the document itself: `review` in the front matter holds the date of confirmation, and `changed` is added when the document is edited afterward. Confirmed documents have the highest credibility; a conflict with the code or another document must be raised, not quietly rewritten. Only the Human writes `review`; an Agent that edits a confirmed document writes `changed`. TODO and Information are not confirmed.
+
 Specific document types may further define their own structure, length and writing style, but inherit these principles by default.

@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "skill_version": "0.3.0",
-  "protocol_version": "0.3.0",
+  "protocol_version": "0.4.0",
   "legacy_protocols": {
     "0.1.0": "88f691931b99d7c5104ae16e4374354b7e66013d8bf92e04d7992c54a9f63fe4",
     "0.2.0": "5ebcc64a6ea37f133e868937fd08c0a3ba385cefd80c322daeb1b0bf880fccb4"
@@ -24,7 +24,7 @@
   ],
   "files": {
     "AGENTS.md": "ee3c0a661bf57088e7be0b3e7dac765e43c6f41396a3e55678b34fda81a040cf",
-    "MUKIDOC_PROTOCOL.md": "41d29603d903da77df882f93c0291e4efd37b902a25c23e4f3fa99432a2734fd",
+    "MUKIDOC_PROTOCOL.md": "920f7a0e5a02331bb50158a777fffbea2ad9ddd70299f3dd86a756df6dd1b1cc",
     "README.md": "aef277fb6a70a89681a85e1b6d23f44ee2a6cc58490f9f5c95fc99db6d2d3542",
     "mukidoc/OVERVIEW.md": "875dce0e99707525fd7cb06b8691ff5d783ef8e115ebd47164885edb2e40c905",
     "mukidoc/PHILOSOPHY.md": "8070e0aea35700779800a1e8eeefdc75727b1777d17ec7d94c36f9248546e81f",
