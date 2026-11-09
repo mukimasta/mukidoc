@@ -1,6 +1,6 @@
 # Bootstrap Implementation
 
-The current bootstrap deliverable is `skills/mukidoc-init/` in the repository; the Skill version is `0.3.0` and the protocol version is `0.4.0`. The runtime program uses only the Python 3.9+ standard library, with no third-party runtime dependencies; this repository stores the source files and does not install them automatically into a personal Skill directory.
+The current bootstrap deliverable is `skills/mukidoc-init/` in the repository; the Skill version is `0.3.0` and the protocol version is `0.5.0`. The runtime program uses only the Python 3.9+ standard library, with no third-party runtime dependencies; this repository stores the source files and does not install them automatically into a personal Skill directory.
 
 ### Code and Resources
 
@@ -19,7 +19,7 @@ python3 skills/mukidoc-init/scripts/init_mukidoc.py /path/to/project --dry-run
 
 The target path may not exist yet, and may contain spaces and Chinese characters. By default it fills in 10 files and 14 directories; the 11 leaf directories, when empty, get a `.gitkeep`, and `git init` is not required to have been run. A directory that already has content gets no marker added. An existing file is preserved as is, even when empty.
 
-The version marker is `<!-- MukiDoc protocol version: 0.4.0 -->`; only a single three-part numeric version is recognized, compared as a numeric tuple. `protocol.state` returns `missing`, `current`, `older`, `unversioned`, `same_version_modified` or `newer`. `agents.state` returns `missing`, `project`, `legacy_protocol` or `legacy_protocol_modified`, together with `references_protocol` (whether the file mentions MUKIDOC_PROTOCOL.md) and the recognized `legacy_version`. The marker is for compatibility recognition and is not authentication of the file's origin.
+The version marker is `<!-- MukiDoc protocol version: 0.5.0 -->`; only a single three-part numeric version is recognized, compared as a numeric tuple. `protocol.state` returns `missing`, `current`, `older`, `unversioned`, `same_version_modified` or `newer`. `agents.state` returns `missing`, `project`, `legacy_protocol` or `legacy_protocol_modified`, together with `references_protocol` (whether the file mentions MUKIDOC_PROTOCOL.md) and the recognized `legacy_version`. The marker is for compatibility recognition and is not authentication of the file's origin.
 
 After confirming an older-version update, pass `--update-protocol --expected-protocol-sha256 HASH`; after confirming a full replacement of an unversioned or same-version-modified file, pass `--replace-protocol --expected-protocol-sha256 HASH`; after confirming a legacy entry-point migration, pass `--migrate-agents --expected-agents-sha256 HASH`, which applies only to `legacy_protocol`. HASH must come from the report at review time. Replacement is refused when the target is a newer version. The backup is saved in the target root as `<file name>.bak.<UTC timestamp>.<random suffix>`, preserving the original bytes and permissions; the temporary file replaces the target via `os.replace`.
 

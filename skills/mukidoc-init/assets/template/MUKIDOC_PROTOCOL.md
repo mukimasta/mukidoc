@@ -1,6 +1,6 @@
 # MukiDoc Agent Protocol
 
-<!-- MukiDoc protocol version: 0.4.0 -->
+<!-- MukiDoc protocol version: 0.5.0 -->
 
 ## Role
 
@@ -76,23 +76,6 @@ The current formal documents describe the project's intent, design and known sta
 DECISION and DEVLOG preserve the judgments and facts of their time; do not treat historical records as the current state. Information holds grounds, evidence and immature knowledge, and the original requirements, old plans or experiment results in it do not automatically become the current design. An Evaluation conclusion must be supportable by the corresponding evidence and state its scope of validity; one local check passing cannot by itself prove that the overall goal holds.
 
 When you find missing knowledge, contradictions or states that cannot be confirmed, distinguish fact, inference and open questions. Consult the relevant documents and engineering evidence, and clarify with the Human when necessary; do not fabricate design intent, historical reasons or verification results.
-
-### Review: Documents the Human Has Confirmed
-
-Formal documents are mostly written by Agents and confirmed by the Human. A document the Human has read and confirmed carries front matter at the very top of the file, before the title:
-
-```yaml
----
-review: 2026-11-08
----
-```
-
-1. With `review` and no `changed`: the version the Human confirmed on that date. It has the highest credibility, above unreviewed documents and your own inference. When it conflicts with the code or another document, treat that as drift and raise it; do not quietly rewrite it.
-2. With both `review` and `changed`: confirmed on the `review` date and edited on the `changed` date; the edits are not yet confirmed.
-3. Without `review`: written by an Agent and not yet confirmed. Before relying on it, check it against the code and confirmed documents.
-4. When you edit a confirmed document, add or update `changed: today's date` and leave `review` alone. Only the Human confirms: do not add or update `review` unless the Human has said they reviewed that document. When the Human confirms again, update `review` and remove `changed`.
-
-Project Context documents other than TODO, the Design Chain and Evaluation can be confirmed; TODO and Information are not.
 
 ## Design
 

@@ -86,3 +86,7 @@
 ### 2026-11-08
 
 1. Bumped the protocol to 0.4.0: added a Review section. A document the Human has confirmed records `review: date` at its top, an Agent that edits it afterward adds `changed: date`, and confirmed documents have the highest credibility. It came from MukiBoard needing to show whether the Human has read each document, which Agents need to know as well.
+
+### 2026-11-09
+
+1. Bumped the protocol to 0.5.0: removed the Review section. The rules for the Human confirming documents now belong to CoFlow, with fields named `coflow.*`, written in the AGENTS.md at the root of Worlds (DECISION 12). It came from settling the CoFlow convention, when it became clear that MukiDoc should not know about CoFlow and that the scope of review goes beyond a single project.

@@ -8,7 +8,7 @@ MukiDoc uses structured documents to keep a project's high-level context, such a
 
 ### Initializing a Project
 
-The repository provides `skills/mukidoc-init/`, containing the initialization Skill, scripts and the complete protocol template. The current version of both the Skill and the protocol is **0.3.0**.
+The repository provides `skills/mukidoc-init/`, containing the initialization Skill, scripts and the complete protocol template. The current Skill version is **0.3.0** and the current protocol version is **0.5.0**.
 
 To run directly from this repository (requires Python 3.9+, no third-party dependencies):
 
