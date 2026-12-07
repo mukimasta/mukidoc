@@ -1,0 +1,19 @@
+---
+trust: VERIFIED
+---
+# AGENTS.md DESIGN
+
+`AGENTS.md` is the project description for Agents to read. At its beginning, insert the statement that the project uses MukiDoc and reference the protocol. This way the protocol is replaced as a whole with each MukiDoc version, and updating it does not affect the project's own `AGENTS.md`.
+
+Reference the protocol by path only, without `@` import. Because MukiDoc projects can be nested, `@` import would load multiple layers of MukiDoc protocol repeatedly.
+
+Template:
+
+```markdown
+# AGENTS
+
+This project uses MukiDoc: the developer's intent is recorded in `mukidoc/`; read the protocol `MUKIDOC_PROTOCOL.md` first. If you have already read the same protocol, do not read it again.
+
+_The project's own AGENTS.md content_
+
+```

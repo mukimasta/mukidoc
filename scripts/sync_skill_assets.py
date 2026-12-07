@@ -1,53 +1,35 @@
 #!/usr/bin/env python3
-"""Export the canonical repository protocol into the standalone init skill."""
+"""Sync the root MUKIDOC_PROTOCOL.md into the initialization Skill's assets/.
+
+The protocol in assets/ is only a copy and is not edited by hand. With --check, only check whether the copy matches the source; exit code 1 if it does not.
+"""
 
 import argparse
-import hashlib
-import json
-from pathlib import Path
-import re
 import sys
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ASSETS = ROOT / "skills/mukidoc-init/assets"
+SOURCE = ROOT / "MUKIDOC_PROTOCOL.md"
+COPY = ROOT / "skills" / "mukidoc-init" / "assets" / "MUKIDOC_PROTOCOL.md"
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="Check the bundle without modifying it")
+    parser.add_argument("--check", action="store_true", help="check only, do not write")
     args = parser.parse_args()
-    manifest_path = ASSETS / "manifest.json"
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    data = (ROOT / "MUKIDOC_PROTOCOL.md").read_bytes()
-    versions = re.findall(rb"<!-- MukiDoc protocol version: (\d+\.\d+\.\d+) -->", data)
-    if len(versions) != 1:
-        raise ValueError("Canonical MUKIDOC_PROTOCOL.md must have exactly one protocol version marker")
-    version = versions[0].decode()
-    current = ASSETS / "template/MUKIDOC_PROTOCOL.md"
-    if not args.check and current.exists() and current.read_bytes() != data:
-        before = tuple(map(int, manifest["protocol_version"].split(".")))
-        after = tuple(map(int, version.split(".")))
-        if after <= before:
-            raise ValueError("Bump the protocol version before exporting changed protocol content")
-    expected = dict(manifest)
-    expected["protocol_version"] = version
-    expected["files"] = dict(manifest["files"])
-    for name in manifest["files"]:
-        content = data if name == "MUKIDOC_PROTOCOL.md" else (ASSETS / "template" / name).read_bytes()
-        expected["files"][name] = hashlib.sha256(content).hexdigest()
+    data = SOURCE.read_bytes()
+    current = COPY.read_bytes() if COPY.exists() else None
+    if current == data:
+        print("The protocol in the Skill matches the source")
+        return 0
     if args.check:
-        if not current.exists() or current.read_bytes() != data or expected != manifest:
-            raise ValueError("Skill assets are stale; export and review the changed bundle")
-        print("Canonical protocol and all bundled file checksums match.")
-    else:
-        current.write_bytes(data)
-        manifest_path.write_text(json.dumps(expected, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        print("Exported MukiDoc protocol " + version)
+        print("The protocol in the Skill differs from the source; run scripts/sync_skill_assets.py to sync", file=sys.stderr)
+        return 1
+    COPY.parent.mkdir(parents=True, exist_ok=True)
+    COPY.write_bytes(data)
+    print(f"Synced: {COPY.relative_to(ROOT)}")
+    return 0
 
 
 if __name__ == "__main__":
-    try:
-        main()
-    except (OSError, ValueError, KeyError) as error:
-        print(str(error), file=sys.stderr)
-        sys.exit(1)
+    sys.exit(main())

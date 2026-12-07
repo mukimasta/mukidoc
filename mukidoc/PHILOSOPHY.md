@@ -1,38 +1,54 @@
-# MukiDoc Philosophy
+---
+trust: VERIFIED
+---
 
-**Situation and problem.** In traditional software development, much important knowledge never really lives in the project; it is scattered across people's heads, code, meetings and ad-hoc conversations. Requirements, design, system structure and concrete implementation also blur together easily: an idea lands quickly in code, and an implementation choice gradually comes to define the system itself. The larger and longer-lived a project, the more understanding it turns into understanding the code; individuals forget their earlier judgments over time, and different people on a team hold different information.
+# Philosophy
 
-AI changes this relationship. Once code can be generated, modified and refactored quickly, code itself becomes cheap, and what really matters is holding on to the project's vision, decisions and direction: understanding the problem, forming the design, building structure, making trade-offs, and judging whether the result matches the original intent. In the past these were held mainly by people, while AI saw only the code and conversation in front of it.
 
-**Needs and ideas.** We therefore want a method built from the start for humans and AI developing together. People no longer control a project mainly by operating on code directly, but express intent, design and judgment through more stable documents; AI refines and implements from this context while keeping code and documents consistent.
+## Situation and Problem
 
-If vision, decisions and direction are what matter most in a project, they should be given to AI as well. An AI that can see the whole understands not only the code in front of it but also why that code exists and where it should evolve, and so has a chance to make better judgments.
+In the AI-Native era, AI's ability to produce project prototypes has grown enormously, and its ability to iterate on existing projects is also very strong. But people's overall control over their projects keeps declining. The core reasons are as follows:
 
-**The essence of the need.** The real problem is not how to make AI better at writing code, but how to keep a software project's important knowledge from depending on any one person, any one conversation or any one version of the code, and to have it held by humans and AI together.
+When we work on a project, we give prompts. But a prompt is a compression of the intent behind what we really want, whether the compression comes from laziness or omission in how we phrase things, or from our intent simply being impossible to cover clearly in a prompt. So a prompt does not determine the product. For the parts the prompt does not cover, AI picks whatever approach it considers suitable, and so a gap opens between the result and our intent.
 
-Memory is not mastery. Remembering what was said and done before is not the same as understanding what the project is, why it is designed this way and what state it is in now. A project needs to keep its goals, design rationale, implementation state, key decisions and evolution, so that new developers or new AIs can re-enter it without excavating code and chat logs.
+Once AI settles on an approach, it becomes an established fact that affects all later interaction and development with AI. AI cannot tell whether an established fact in the repository is a firm intent decision the developer made about the project, a temporary, changeable implementation the developer made to get a feature working, or merely an arbitrary or even wrong implementation. AI follows all of them as existing specs. As time passes and new sessions start, AI writes its inaccurate understanding of the prompts into documents, producing drift, while the old prompts fade out of context, and this gets worse.
 
-This knowledge also cannot be collapsed into a single layer, still less left without structure. What we want, how the internal system works and how it is currently implemented are three different questions; mixing them binds upper-layer design to lower-layer technology too early. Without a clear structure, AI cannot maintain these documents over time either: it does not know where a piece of knowledge belongs, and the documents soon become duplicated, contradictory and messy.
+This is interference, or "drift", or "pollution". The fact is: **in the AI-Native era, the documents and code AI produces are not aligned with the developer's real intent.**
 
-**Core approach.** This method is first a software engineering method designed for human–AI collaboration. Documents sit between humans and AI as the shared context and main collaboration interface, and keep the project's core understanding inside the project itself: code can change, AIs can be swapped, conversations can end, and the project's understanding still carries on.
+For example: when the developer implements a login system, AI chooses on its own to use email as the user's unique identifier. The developer's real intent may be to add more methods in the future, without having raised the idea of extension yet. Yet through implementation and drift, AI turns "email as the identifier" into a firm project decision. Later development carries this implicit decision forward and it affects the project's development, possibly tying all state to email. In the MVP stage the impact is limited, but once the project expands, clearly unreasonable decisions get rationalized by the established facts in code or documents, hindering healthy development and refactoring.
 
-The heart of the concrete design is three successive but decoupled layers: Design, System Design and Implementation. Design describes what the created thing itself should be, concerned with its functions, rules, behavior and domain properties; System Design describes how the internal system should be organized and run to realize that design; Implementation then lands the system design in the current concrete engineering environment. Each upper layer defines what must hold, and the layer below decides how to make it hold; one Design can have different System Designs, and one System Design can have different Implementations. The point of layering is not to draw absolute boundaries, but to decouple decisions at different levels of abstraction, so that upper-layer intent stays stable while the structure and implementation below evolve freely.
+![](attachments/Pasted%20image%2020261205162132.png)
 
-The three layers also map onto the division of work between humans and AI. The higher the layer, the closer it is to the project's vision and direction, and the more it needs humans to think it through and write it themselves rather than handing it all to AI; the lower the layer, the closer it is to concrete engineering, and the more it can be done by AI. Humans own PHILOSOPHY and Design, work through System Design together with AI, and hand Implementation mainly to AI.
 
-Structure is likewise the precondition for AI to maintain the documents. The protocol makes clear what each kind of knowledge means, where it lives and how it relates, so AI can tell which layer a change belongs to and which documents to update, keeping the documents clear, accurate and tidy over long-term development.
+In AI-Native development, some ideas in existing software development frameworks amplify these problems.
 
-**How it operates.** When a new requirement appears, a person first clarifies what they really want and writes or revises the upper-layer intent and design, then refines it layer by layer with AI into a system design and implementation plan; once the information is clear enough, AI writes the code and, following the protocol, updates the affected documents, while the person mainly checks that those documents still express the project accurately. Running the system and Evaluation produce new facts; if the results fall short, the person decides whether the problem belongs to design, system design or implementation, fixes that layer, and syncs downward again, forming a continuously iterating loop.
+First, the documentation system: what should documents record? In the past, documents not only recorded project decisions but were also a compression of the project's implementation, letting developers understand the project quickly. Code and documents at different levels were maintained by developers with different degrees of control over and understanding of the project, so they were all aligned with intent. But in today's AI-Native world, documents have become accomplices of misalignment. AI actively changes documents, making them ever larger, until they grow beyond what the developer is able to review, yet AI follows documents by default, and this leads to drift. For example, Claude Code's `/init` mechanism generates `CLAUDE.md` from the codebase, including conventions that guide later development, and pollution easily arises there. AI can now read and understand an entire codebase, so we need to rethink what documents are for.
 
-**Why it works.** This approach splits a problem that would otherwise have to be held all at once across different levels of abstraction, so people only need to focus on the judgments that matter right now; as the upper-layer design becomes clearer layer by layer, AI has less and less to guess, and can judge from the whole project rather than local code alone. Context is kept inside the project, so individuals need not rely on memory, and teammates and new AIs can build understanding from the same documents; clear structure in turn lets AI maintain those documents over time. People can therefore focus on vision and trade-offs while always keeping control of the project.
+Then the testing system: tests generated from misaligned code can only constrain the correctness of a module; they should not become a constraint on the correctness of the whole system. AI can ensure the correctness of existing code, but the constraints on the project as a whole need to be defined by the developer personally.
 
-**Principles and approach.**
+Finally, incremental development: in development practice, we respect established facts by default and minimize refactoring, which is also where spaghetti code comes from. But in the AI-Native era, Code is Cheap, and refactoring early costs far less than the rigidity that following creates. Respecting established facts too much deepens and hardens the drift and misalignment described above, making them ever more entrenched. Since drift is unavoidable, we should strengthen the position of the person's real intent all the more, and keep micro-refactoring from the architecture level onward to fit the developer's dynamic real intent.
 
-1. Code is getting cheaper; what really matters is holding on to a project's vision, decisions and direction, which should be recorded explicitly and given to both humans and AI.
-2. A project's important context should live in the project itself as far as possible, not in people's memories, ad-hoc conversations or one version of the code; memory is not mastery.
-3. Design, System Design and Implementation should keep clear levels of abstraction and stay decoupled: upper layers define semantics, lower layers decide how they are realized.
-4. The higher the layer, the more it is designed and written by humans; the lower, the more it is handed to AI. Humans own problems, intent, judgment and trade-offs; AI owns refinement, implementation, syncing and execution.
-5. Documents need a clear structure and protocol so AI knows where knowledge belongs and can keep the documents clear and tidy over time.
-6. Documents and code should evolve together, and new facts from running the system and from Evaluation should keep flowing back to the right design layer.
+![](attachments/Pasted%20image%2020261205160913.png)
 
-Ultimately, this method aims to keep a project's intent, structure and knowledge in human hands, while letting an AI with a global view take on more and more of the work between clear design and concrete implementation.
+## Core Approach
+
+Above we discussed these situations:
+1. The gap between real intent and the prompt, that is, the inaccuracy and insufficiency of prompts
+2. AI filling in intent by imagination during implementation, which leads to misalignment
+3. Inaccurate intent being inherited as specs to be followed
+
+The first and second cannot be avoided. In AI-Native software engineering, we should not try to eliminate this drift and misalignment, but manage it as an unstable system we have to face.
+
+MukiDoc hopes the process of intent is preserved by people as completely as possible. Prompts feel short and colloquial: "generate ... in one sentence". So MukiDoc hopes to record intent in structured documents and keep it persistently, not only in the prompt context.
+
+**MukiDoc hopes to make intent documents the core of software engineering and the highest reference for the Agent.**
+
+We cannot write down all the real intent, but we can adjust the Agent's degree of confidence in different content.
+
+So MukiDoc records only the project developer's intent. The key is the direction of dependency: the project's implementation follows the developer's intent, not the other way round. AI may not change MukiDoc at will. This separates serious core decisions from insignificant, changeable ones, and keeps the existing implementation from being mistaken for intent.
+
+We need to give the Agent context about what we need to do, and also tell the Agent why we are doing it. This way the Agent understands the project more deeply and produces less drift.
+
+When using MukiDoc, documents are expected to be written by people personally, especially the high-level philosophy documents. Only then does a positive feedback loop form. The Agent can always rely on this small, trustworthy "spine" of documents to keep the system's iteration from straying from its center.
+
+In this way, the developer's control over the project can be greatly improved through MukiDoc.
