@@ -21,21 +21,25 @@ Node Context lands on concrete overall designs or module designs:
 
 ## Directory Structure
 
-The project root holds the entry `AGENTS.md` and the protocol `MUKIDOC_PROTOCOL.md`; all MukiDoc documents are under `mukidoc/`:
+The project root holds the entry `AGENTS.md` and the protocol `MUKIDOC_PROTOCOL.md`; all MukiDoc documents are under `mukidoc/`. An optional `information/` directory may sit in the project root to store non-intent materials such as research, raw materials, discussion notes, and external references, keeping them out of `mukidoc/`.
 
 ```
-mukidoc/
-├── OVERVIEW.md
-├── PHILOSOPHY.md
-├── ARCHITECTURE.md
-├── ROADMAP.md
-├── (TOP_DESIGN.md)
-├── (TOP_IMPLEMENTATION.md)
-├── (TOP_EVALUATION.md)
-└── _nestable_node_/
-    ├── (DESIGN.md)
-    ├── (IMPLEMENTATION.md)
-    └── (EVALUATION.md)
+project/
+├── AGENTS.md
+├── MUKIDOC_PROTOCOL.md
+├── (information/)
+└── mukidoc/
+    ├── OVERVIEW.md
+    ├── PHILOSOPHY.md
+    ├── ARCHITECTURE.md
+    ├── ROADMAP.md
+    ├── (TOP_DESIGN.md)
+    ├── (TOP_IMPLEMENTATION.md)
+    ├── (TOP_EVALUATION.md)
+    └── _nestable_node_/
+        ├── (DESIGN.md)
+        ├── (IMPLEMENTATION.md)
+        └── (EVALUATION.md)
 
 (): optional
 ```

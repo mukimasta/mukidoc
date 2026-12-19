@@ -16,6 +16,7 @@ MukiDoc records only the developer's intent, so that the implementation follows 
 project/
 ├── AGENTS.md              project entry, references the protocol at the top
 ├── MUKIDOC_PROTOCOL.md    protocol: tells the Agent how to work in a MukiDoc project
+├── (information/)         optional: non-intent reference materials such as research and raw materials
 └── mukidoc/
     ├── OVERVIEW.md        project overview
     ├── PHILOSOPHY.md      project philosophy
@@ -48,7 +49,7 @@ Requires Python 3.9 or later, no third-party libraries:
 python3 skills/mukidoc-init/scripts/init_mukidoc.py /path/to/project
 ```
 
-The script places the protocol, references it at the beginning of `AGENTS.md` (creating the file if there is none), and builds the four Core Context skeleton documents under `mukidoc/`, marked DRAFT. If the project already has MukiDoc, the script changes nothing.
+The script places the protocol, references it at the beginning of `AGENTS.md` (creating the file if there is none), builds the four Core Context skeleton documents under `mukidoc/` (marked DRAFT), creates the optional `information/` directory in the root, and initializes a Git repository if the project is not already in one. If the project already has MukiDoc, the script changes nothing.
 
 You can also hand the whole `skills/mukidoc-init/` directory to an Agent that supports Skills and have it initialize according to [SKILL.md](skills/mukidoc-init/SKILL.md); the result is exactly the same as running the script directly.
 

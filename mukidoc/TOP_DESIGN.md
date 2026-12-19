@@ -15,3 +15,5 @@ trust: DRAFT
 5. Refactor proactively to fit intent: the Agent may do small refactors on its own initiative and propose large refactors, rather than accommodating established facts. Code is cheap; refactoring early costs far less than the rigidity that accommodation creates.
 
 6. When documents are missing or wrong, propose to the developer: the Agent does not fill in intent itself, but proposes updates to the developer: the proposed content can be written directly into `mukidoc/`, but must be marked UNKNOWN, and the developer raises the trust level after looking at it. Filling in by itself is exactly where drift comes from.
+
+7. [VERIFIED] MukiDoc projects use Git for version control by default: intent documents record only current intent and do not keep past narration; evolution history is recorded by Git, and changes can be rolled back at any time when refactoring or mistakes happen.[/VERIFIED]

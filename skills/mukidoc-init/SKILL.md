@@ -1,6 +1,6 @@
 ---
 name: mukidoc-init
-description: Initialize MukiDoc for a project: place the protocol MUKIDOC_PROTOCOL.md, reference it in AGENTS.md, and create the four Core Context skeleton documents under mukidoc/. Use when the user asks to initialize or adopt MukiDoc; not for filling in document content, updating an existing MukiDoc or migrating old versions.
+description: Initialize MukiDoc for a project: place the protocol MUKIDOC_PROTOCOL.md, reference it in AGENTS.md, create the four Core Context skeleton documents under mukidoc/, create the optional information/ directory, and initialize Git if needed. Use when the user asks to initialize or adopt MukiDoc; not for filling in document content, updating an existing MukiDoc or migrating old versions.
 ---
 
 # MukiDoc Initialization
@@ -14,7 +14,7 @@ Initialization is done only by the bundled script. Do not generate or rewrite th
    python3 /absolute/path/to/mukidoc-init/scripts/init_mukidoc.py /absolute/path/to/project
    ```
 
-3. Relay the script's output to the user.
+3. Relay the script's output to the user (including notes about any newly created `information/` directory and Git repository, mentioning that they can be deleted if not needed).
 
 When the script finds MukiDoc already in the project (`MUKIDOC_PROTOCOL.md` or `mukidoc/` in the root), it refuses to initialize. Tell the user truthfully what was found; do not delete the existing files and rerun, and do not fill things in by hand.
 
