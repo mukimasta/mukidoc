@@ -41,19 +41,39 @@ A trust level can be marked on a whole document, a heading, or a piece of inline
 2. DRAFT: the developer's draft, or content written by the Agent with the developer's vague agreement; referred to as a provisional spec.
 3. UNKNOWN: content the developer has not looked at; the Agent judges its trustworthiness itself.
 
-## Initialization
+## Usage
 
-Requires Python 3.9 or later, no third-party libraries:
+Nothing to install: just give the repository link to your Agent.
 
-```sh
-python3 skills/mukidoc-init/scripts/init_mukidoc.py /path/to/project
-```
+Initialize:
+
+> Initialize this project with MukiDoc: https://github.com/mukimasta/mukidoc
+
+Upgrade:
+
+> Upgrade this project's MukiDoc to the latest version: https://github.com/mukimasta/mukidoc
+
+Initialization only builds the skeleton; the document content is written by you, or drafted by the Agent after discussing with you.
+
+### For Agents
+
+To initialize:
+
+1. Clone this repository into a temporary directory.
+2. Run the initialization script. It requires Python 3.9 or later and no third-party libraries:
+
+    ```sh
+    python3 skills/mukidoc-init/scripts/init_mukidoc.py /path/to/project
+    ```
+
+3. Report the script's output to the developer.
 
 The script places the protocol, references it at the beginning of `AGENTS.md` (creating the file if there is none), builds the four Core Context skeleton documents under `mukidoc/` (marked DRAFT), creates the optional `information/` directory in the root, and initializes a Git repository if the project is not already in one. If the project already has MukiDoc, the script changes nothing.
 
-You can also hand the whole `skills/mukidoc-init/` directory to an Agent that supports Skills and have it initialize according to [SKILL.md](skills/mukidoc-init/SKILL.md); the result is exactly the same as running the script directly.
+To upgrade:
 
-Initialization only builds the skeleton; the document content is written by you, or proposed by the Agent after discussing with you.
+1. Overwrite the project's protocol with the latest [MUKIDOC_PROTOCOL.md](MUKIDOC_PROTOCOL.md) from this repository; there is no need to compare the old and new protocols word by word.
+2. Read the new protocol and check the project's `mukidoc/` and `AGENTS.md` against it for anything that needs to change accordingly. If nothing does, stop there; if something does, handle it according to the modification permissions in the new protocol and hand it to the developer for review.
 
 ## Learn More
 
