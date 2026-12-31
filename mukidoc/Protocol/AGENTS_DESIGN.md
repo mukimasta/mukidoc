@@ -5,6 +5,8 @@ trust: VERIFIED
 
 `AGENTS.md` is the project description for Agents to read. At its beginning, insert the statement that the project uses MukiDoc and reference the protocol. This way the protocol is replaced as a whole with each MukiDoc version, and updating it does not affect the project's own `AGENTS.md`.
 
+The beginning of the protocol states the version and the link to the MukiDoc repository. The protocol is copied into each project; from this, the people and Agents reading it can find where it comes from, and know where to get the new version when upgrading.
+
 Reference the protocol by path only, without `@` import. Because MukiDoc projects can be nested, `@` import would load multiple layers of MukiDoc protocol repeatedly.
 
 Template:
